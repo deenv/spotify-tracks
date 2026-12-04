@@ -6,14 +6,13 @@
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix mo:      <http://purl.org/ontology/mo/> .
-# gotta use the namespace that we register on w3id.org, rn its a placeholder
 @prefix ex:      <https://w3id.org/spotify-tracks/terms/> .
 @prefix shapes:  <https://w3id.org/spotify-tracks/shapes/> .
 
 <https://w3id.org/spotify-tracks/shapes>
     a owl:Ontology ;
     dcterms:title "SHACL shapes for the Spotify Tracks Linked Data Application Profile"@en ;
-    dcterms:description "Machine-checkable version of the EXE3 constraints matrix."@en .
+    dcterms:description "Machine-checkable version of the constraints matrix in application-profile.md."@en .
 
 # Track  (mo:Track)
 shapes:TrackShape
@@ -158,9 +157,18 @@ shapes:TrackShape
     sh:property [   # time signature
         sh:path ex:timeSignatureCode ;
         sh:datatype xsd:integer ;
-        sh:minInclusive 3 ; sh:maxInclusive 7 ;
+        sh:minInclusive 0 ; sh:maxInclusive 7 ;
         sh:minCount 1 ; sh:maxCount 1 ;
-        sh:message "Time-signature code must be exactly one integer in 0..7." ;
+        sh:message "Time-signature code must be exactly one integer in 0..7 (source values 0 and 1 are kept but logged as issues)." ;
+    ] ;
+
+    # link to Wikidata (5th star), only when an exact match on Spotify track ID (P2207) exists
+    sh:property [
+        sh:path owl:sameAs ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://www[.]wikidata[.]org/entity/Q[0-9]+$" ;
+        sh:maxCount 1 ;
+        sh:message "A track may be linked to at most one Wikidata item." ;
     ] .
 
 # Artist  (mo:MusicArtist)
@@ -174,6 +182,13 @@ shapes:ArtistShape
         sh:minLength 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:message "An artist needs exactly one non-empty foaf:name." ;
+    ] ;
+    sh:property [   # link to Wikidata (5th star)
+        sh:path owl:sameAs ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://www[.]wikidata[.]org/entity/Q[0-9]+$" ;
+        sh:maxCount 1 ;
+        sh:message "An artist may be linked to at most one Wikidata item." ;
     ] .
 
 # Release  (mo:Release)
