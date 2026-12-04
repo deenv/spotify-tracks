@@ -62,8 +62,8 @@ Output in `output/`. These files are not committed; the dataset snapshot is arch
 
 ## Zenodo snapshots
 
-- Project (this repository, release vX): DOI to be added
-- 5-star dataset (`output/`): DOI to be added
+- Project (this repository, release v1.0): [10.5281/zenodo.24842596](https://doi.org/10.5281/zenodo.24842596)
+- 5-star dataset (`output/`): [10.5281/zenodo.24842023](https://doi.org/10.5281/zenodo.24842023)
 
 ## Licence
 
