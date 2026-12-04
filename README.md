@@ -46,7 +46,7 @@ Output in `output/`. These files are not committed; the dataset snapshot is arch
 
 ## Pipeline stages
 
-1. **Ingest** the CSV.
+1. **Read** the CSV.
 2. **Clean** the data. Exact duplicate rows are dropped. The single row with no artist is skipped, because a track needs at least one performer. When a track has conflicting values for one field, the first value is kept. `time_signature` values 0 and 1, which fall outside the documented 3..7 range, are kept as source codes. All of these cases are written to `issues.csv`. Each track id appears once in the output; its genres and popularity values are collected from all its rows.
 3. **Reconcile** with Wikidata.
    - Tracks are matched exactly on Spotify track ID (P2207).
