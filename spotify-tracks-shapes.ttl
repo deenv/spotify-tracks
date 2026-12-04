@@ -1,3 +1,4 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -6,6 +7,7 @@
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix mo:      <http://purl.org/ontology/mo/> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
 @prefix ex:      <https://w3id.org/spotify-tracks/terms/> .
 @prefix shapes:  <https://w3id.org/spotify-tracks/shapes/> .
 
@@ -202,4 +204,65 @@ shapes:ReleaseShape
         sh:minLength 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:message "A release needs exactly one non-empty dcterms:title." ;
+    ] .
+
+# Dataset  (dcat:Dataset): metadata about the published data as a whole
+shapes:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:Dataset ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path dcterms:title ;
+        sh:datatype rdf:langString ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "The dataset needs exactly one language-tagged dcterms:title." ;
+    ] ;
+    sh:property [
+        sh:path dcterms:description ;
+        sh:datatype rdf:langString ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "The dataset needs exactly one language-tagged dcterms:description." ;
+    ] ;
+    sh:property [
+        sh:path dcterms:license ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "The dataset needs exactly one licence IRI." ;
+    ] ;
+    sh:property [
+        sh:path dcterms:source ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "The dataset needs exactly one source IRI (the original dataset's DOI)." ;
+    ] ;
+    sh:property [
+        sh:path dcterms:conformsTo ;
+        sh:hasValue <https://w3id.org/spotify-tracks/shapes> ;
+        sh:minCount 1 ;
+        sh:message "The dataset must declare that it conforms to these shapes." ;
+    ] ;
+    sh:property [
+        sh:path dcterms:creator ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:message "The dataset needs at least one creator IRI." ;
+    ] ;
+    sh:property [
+        sh:path dcterms:issued ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "The dataset needs exactly one release date (xsd:date)." ;
+    ] ;
+    sh:property [
+        sh:path dcterms:identifier ;
+        sh:datatype xsd:string ;
+        sh:pattern "^https://doi[.]org/10[.]" ;
+        sh:maxCount 1 ;
+        sh:message "The dataset has at most one identifier: the DOI of its archived snapshot." ;
+    ] ;
+    sh:property [
+        sh:path dcat:landingPage ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "The dataset has at most one landing page (the archive record)." ;
     ] .

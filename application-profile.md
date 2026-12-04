@@ -11,10 +11,12 @@ Spotify Tracks Dataset
 | Track | `mo:Track` | `dbo:Song`, `dbo:MusicalWork` | Represents a track rather than an abstract musical work. |
 | Artist | `mo:MusicArtist` | `foaf:Agent`, `dbo:MusicalArtist` | Specific to musical artists, including people and groups. |
 | Release | `mo:Release` | `dbo:Album`, `mo:Record` | The `album_name` field may describe an album, single or EP; we should not assume every value is an album. |
+| Dataset | `dcat:Dataset` | `void:Dataset`, `schema:Dataset` | One node describing the published data as a whole (licence, source, profile); DCAT is the W3C recommendation for data catalogues. |
 
 Main relationships:
 Track -> Artist (`mo:performer`)
-Track -> Release (`dcterms:isPartOf`).
+Track -> Release (`dcterms:isPartOf`)
+Track, Artist -> Wikidata item (`owl:sameAs`), when a reliable match exists.
 
 ## 2. Vocabulary alignment
 
@@ -30,6 +32,8 @@ We compare terms using semantic fit (correct meaning), stability/adoption (estab
 | Duration (`duration_ms`) | `mo:duration`, `dcterms:extent`, `dbo:runtime` | `mo:duration` | Music-specific; the inspected ontology describes milliseconds with `xsd:float`. |
 | Track → Artist | `dcterms:contributor`, `dcterms:creator`, `foaf:maker`, `mo:performer`, `dbo:artist` | `mo:performer` | Music Ontology property linking to the performing artist, keeping the artist relationship within the music vocabulary. |
 | Track → Release | `dcterms:isPartOf`, `mo:track`, `dbo:album` | `dcterms:isPartOf` | General membership; `mo:track` points in the opposite direction, and `dbo:album` assumes an album. |
+| Track / Artist → Wikidata | `owl:sameAs`, `skos:exactMatch`, `skos:closeMatch`, `rdfs:seeAlso` | `owl:sameAs` | States that both IRIs denote the same real-world entity, which is what the matches assert (same Spotify ID, or same name among Spotify artists), so Wikidata's statements apply to our resources; `skos` mapping properties are meant for concepts in vocabularies, and `rdfs:seeAlso` only points to more information. Only unambiguous matches are linked, to limit wrong identity claims. |
+| Dataset metadata | `dcterms:title`, `dcterms:description`, `dcterms:license`, `dcterms:source`, `dcterms:creator`, `dcterms:issued`, `dcterms:identifier`, `dcterms:conformsTo`, `dcat:landingPage`; candidates `schema:license`, `prov:wasDerivedFrom` | Dublin Core terms + `dcat:landingPage` | The properties DCAT itself recommends for a `dcat:Dataset`; `dcterms:conformsTo` points to the SHACL shapes of this profile and `dcterms:source` to the original Kaggle DOI. |
 
 ### 2.2 Candidates for source-specific measurements
 
@@ -70,6 +74,14 @@ We compare terms using semantic fit (correct meaning), stability/adoption (estab
 | Artist name | `foaf:name` | Artist | `xsd:string`; non-empty | 1 |
 | Wikidata link | `owl:sameAs` | Artist | Wikidata item IRI; only on an unambiguous English-label match among items with a Spotify artist ID (P1902) | 0..1 |
 | Release title | `dcterms:title` | Release | `xsd:string`; non-empty | 1 |
+| Dataset title | `dcterms:title` | Dataset | language-tagged string | 1 |
+| Dataset description | `dcterms:description` | Dataset | language-tagged string | 1 |
+| Dataset licence | `dcterms:license` | Dataset | IRI (ODbL 1.0) | 1 |
+| Original source | `dcterms:source` | Dataset | IRI (DOI of the Kaggle dataset) | 1 |
+| Application profile | `dcterms:conformsTo` | Dataset | IRI (`https://w3id.org/spotify-tracks/shapes`) | 1 |
+| Creator | `dcterms:creator` | Dataset | IRI | 1..* |
+| Release date | `dcterms:issued` | Dataset | `xsd:date` | 1 |
+| Archive DOI | `dcterms:identifier`, `dcat:landingPage` | Dataset | DOI as string / IRI (Zenodo record) | 0..1 |
 
 ## 4. Terms to mint
 
